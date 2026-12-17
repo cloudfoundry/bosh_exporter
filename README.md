@@ -34,6 +34,8 @@ To run the bosh exporter as a Docker container, run:
 $ docker run -p 9190:9190 boshprometheus/bosh-exporter <flags>
 ```
 
+The image has no shell. To run the container as a non-root user, add `--user 65532`, make sure that mounted certificate and key files are readable by that user, and set `--sd.filename` to a path that user can write to.
+
 ### Cloud Foundry
 
 The exporter can be deployed to an already existing [Cloud Foundry][cloudfoundry] environment:
